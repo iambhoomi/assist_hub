@@ -1,0 +1,19 @@
+[project]
+name = "frontline"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Bhoomi Jain",email = "bhoomi.jain@coditas.com"}
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi (>=0.138.0,<0.139.0)",
+    "sqlalchemy (>=2.0.51,<3.0.0)",
+    "alembic (>=1.18.4,<2.0.0)",
+    "pydantic-settings (>=2.14.2,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
