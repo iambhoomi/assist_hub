@@ -51,3 +51,7 @@ def escalate(ticket_id,priority,db):
     print(ticket.status)
     print(ticket.priority)
     return ticket
+
+def get_all_tickets(customer_id,db):
+    tickets = db.query(Ticket).filter(Ticket.customer_id==customer_id).all()
+    return tickets

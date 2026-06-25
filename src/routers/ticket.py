@@ -41,3 +41,9 @@ def escalate(ticket_id:int,priority:PriorityEnum,db:Session=Depends(get_db)):
     ticket =ticket_service.escalate(ticket_id,priority,db)
     return ticket
 
+@router.get("/get_all_tickets/{customer_id}")
+def get_all_tickets(customer_id:int,db:Session=Depends(get_db)):
+    tickets = ticket_service.get_all_tickets(customer_id,db)
+    return tickets
+
+

@@ -11,6 +11,7 @@ class TicketHistory(Base):
     id = Column(Integer,primary_key=True)
     ticket_id = Column(Integer,ForeignKey("tickets.id"))
     customer_id = Column(Integer,ForeignKey("users.id"))
+    agent_id = Column(Integer,ForeignKey("users.id"))
     action_performed = Column(String)
     previous_status = Column(SQLEnum(StatusEnum))
     current_status = Column(SQLEnum(StatusEnum))

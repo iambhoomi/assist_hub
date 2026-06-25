@@ -31,4 +31,6 @@ def add_ticket_history(agent_id,ticket_id,status,db):
     }
     ticket_history_repo.add_ticket_history(data,db)
     
-
+def get_customer_history(customer_id:int,db):
+    tickets = ticket_history_repo.get_customer_history(customer_id,db)
+    return tickets

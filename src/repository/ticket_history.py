@@ -18,5 +18,12 @@ def get_ticket_history(ticket_id,db):
     history = db.query(TicketHistory).filter(TicketHistory.ticket_id==ticket_id).first()
     return history
 
+#######
 def add_ticket_history(data,db):
-    history = get_ticket_history
+    history = get_ticket_history(data.ticket_id,db)
+
+def get_customer_history(customer_id:int,db):
+    tickets = db.query(TicketHistory).filter(TicketHistory.customer_id==customer_id).all()
+    return tickets
+
+    

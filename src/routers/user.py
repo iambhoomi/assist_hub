@@ -24,5 +24,3 @@ def create_agent(agent_data: SignupRequest,db:Session=Depends(get_db)):
         "user_id":agent.id
     }
 
-
-
