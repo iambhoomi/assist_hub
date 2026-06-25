@@ -16,7 +16,7 @@ class PriorityEnum(str,Enum):
     HIGH = "high"
     MEDIUM = "medium"
     LOW ="low"
-
+ 
 class Ticket(Base):
 
     __tablename__="tickets"
@@ -35,3 +35,4 @@ class Ticket(Base):
     manager_queue = relationship("ManagerQueue",back_populates="tickets")
 
     ratings = relationship("Rating",back_populates="tickets")
+    history = relationship("TicketHistory",back_populates="ticket")
