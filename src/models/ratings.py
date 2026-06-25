@@ -11,5 +11,5 @@ class Rating(Base):
     stars = Column(Integer)
     comments = Column(String)
 
-    tickets = relationship("Ticket",back_populates="ratings")
-    
+    ticket = relationship("Ticket",back_populates="rating")
+

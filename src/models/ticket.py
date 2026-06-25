@@ -34,5 +34,7 @@ class Ticket(Base):
     agent_queue= relationship("AgentQueue",back_populates="tickets")
     manager_queue = relationship("ManagerQueue",back_populates="tickets")
 
-    ratings = relationship("Rating",back_populates="tickets")
+    rating = relationship("Rating",back_populates="ticket")
     history = relationship("TicketHistory",back_populates="ticket")
+
+    chat_history = relationship("ChatHistory",back_populates="ticket")

@@ -9,7 +9,10 @@ from src.models.user import User
 from src.models.agent_queue import AgentQueue
 from src.models.manager_queue import ManagerQueue
 from src.models.ticket import Ticket
-
+from src.models.ticket_history import TicketHistory
+from src.models.chat_history import ChatHistory
+from src.models.ratings import Rating
+import alembic_postgresql_enum
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config

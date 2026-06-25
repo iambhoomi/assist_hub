@@ -2,15 +2,34 @@ from fastapi import FastAPI
 from src import models
 from src.routers.user import router as user_router
 from src.routers.ticket import router as ticket_router
+# from src.routers.chat import router as chat_router
 from src.seeding.manager_seeding import seed_manager
+from fastapi import WebSocket, WebSocketDisconnect
+from src.service.connection import ConnectionManager
+
 app= FastAPI()
 
 @app.on_event("startup")
 def startup():
     seed_manager()
 
+@app.get("/")
 def health():
     return{"message":"healthy"}
+
+
+# manager = ConnectionManager()
+
+# @app.websocket("/communicate")
+# async def websocket_endpoint(websocket: WebSocket):
+#     await manager.connect(websocket)
+#     try:
+#         while True:
+#             data = await websocket.receive_text()
+#             await manager.send_personal_message(f"Received:{data}",websocket)
+#     except WebSocketDisconnect:
+#         manager.disconnect(websocket)
+#         await manager.send_personal_message("Bye!!!",websocket)
 
 app.include_router(user_router)
 app.include_router(ticket_router)

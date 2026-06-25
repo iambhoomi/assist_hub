@@ -18,3 +18,36 @@ def assign_agent(agent_id:int,ticket_id:int,db):
     db.commit()
     db.refresh(ticket)
     return ticket
+
+def get_ticket_by_id(ticket_id,db):
+    ticket = db.query(Ticket).filter(Ticket.id==ticket_id).first()
+    return ticket
+
+def change_status(ticket_id,status,db):
+    ticket= get_ticket_by_id(ticket_id,db)
+    allowed = {
+        "raised":["assigned"],
+        "assigned":["in_progress"],
+        "in_progress":["resolved","reassigned","stuck"],
+        "reassigned":["resolved","stuck"]
+    }
+    curr_status = ticket.status
+    if status not in allowed[curr_status]:
+        return{
+            "status":"can't change"
+        }
+    else:
+        ticket.status=status
+        db.commit()
+        db.refresh(ticket)
+        return ticket
+
+def escalate(ticket_id,priority,db):
+    ticket = get_ticket_by_id(ticket_id,db)
+    ticket.priority = priority
+    db.add(ticket)
+    db.commit()
+    db.refresh(ticket)
+    print(ticket.status)
+    print(ticket.priority)
+    return ticket

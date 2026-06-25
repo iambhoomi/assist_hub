@@ -10,7 +10,8 @@ def seed_manager():
         if not manager:
             new_manager= User(email=settings.MANAGER_MAIL,
                               name = settings.MANAGER_NAME,
-                              password =hash_password(settings.MANAGER_PASSWORD)
+                              password =hash_password(settings.MANAGER_PASSWORD),
+                              role = RoleEnum.MANAGER
             )
             print(new_manager)
             db.add(new_manager)

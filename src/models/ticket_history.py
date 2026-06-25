@@ -1,6 +1,7 @@
 from src.db.base import Base
-from sqlalchemy import Column,String,Integer,ForeignKey,DateTime,Enum
+from sqlalchemy import Column,String,Integer,ForeignKey,DateTime
 from src.models.ticket import StatusEnum
+from sqlalchemy import Enum as SQLEnum
 from sqlalchemy.orm import relationship
 
 class TicketHistory(Base):
@@ -11,8 +12,8 @@ class TicketHistory(Base):
     ticket_id = Column(Integer,ForeignKey("tickets.id"))
     customer_id = Column(Integer,ForeignKey("users.id"))
     action_performed = Column(String)
-    previous_status = Column(Enum(StatusEnum))
-    current_status = Column(Enum(StatusEnum))
+    previous_status = Column(SQLEnum(StatusEnum))
+    current_status = Column(SQLEnum(StatusEnum))
     created_at = Column(DateTime)
     updated_at = Column(DateTime)
     resolved_at = Column(DateTime)
