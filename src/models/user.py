@@ -26,5 +26,7 @@ class User(Base):
    
     agent_queue= relationship("AgentQueue",back_populates="users")
     manager_queue = relationship("ManagerQueue",back_populates="users")
+    history = relationship("TicketHistory",back_populates="user")
+
 
  
