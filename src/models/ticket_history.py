@@ -20,7 +20,8 @@ class TicketHistory(Base):
     resolved_at = Column(DateTime)
 
     ticket = relationship("Ticket",back_populates="history")
-    user = relationship("User",back_populates="history")
+    user = relationship("User",back_populates="history",foreign_keys=[customer_id])
+    agent = relationship("User",back_populates="ticket_history",foreign_keys=[agent_id])
 
     
     

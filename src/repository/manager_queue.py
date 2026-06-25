@@ -1,13 +1,20 @@
 from src.models.manager_queue import ManagerQueue
+from src.exceptions.exceptions import RepositoryError
+from sqlalchemy.exc import SQLAlchemyError
+from src.exceptions.queue import QueueNotFound
 
 def add_to_queue(ticket_id,customer_id,db):
-    queue = ManagerQueue(ticket_id=ticket_id,
-                         user_id = customer_id,
-                         escalate=False)
-    db.add(queue)
-    db.commit()
-    db.refresh(queue)
-    return queue
+    try:
+        queue = ManagerQueue(ticket_id=ticket_id,
+                            user_id = customer_id,
+                            escalate=False)
+        db.add(queue)
+        db.commit()
+        db.refresh(queue)
+        return queue
+    except SQLAlchemyError as e:
+        db.rollback()
+        raise RepositoryError(f"{e}") from e
 
 # def remove_from_queue(ticket_id,db):
 #     queue = db.query(ManagerQueue).filter(ManagerQueue.ticket_id==ticket_id).first()
@@ -17,15 +24,27 @@ def add_to_queue(ticket_id,customer_id,db):
 #         return queue
     
 def escalate(ticket_id,db):
-    queue = db.query(ManagerQueue).filter(ManagerQueue.ticket_id==ticket_id).first()
-    queue.escalate = True
-    db.commit()
-    db.refresh(queue)
-    return queue
+    try:
+        queue = db.query(ManagerQueue).filter(ManagerQueue.ticket_id==ticket_id).first()
+        if not queue:
+            raise QueueNotFound()
+        queue.escalate = True
+        db.commit()
+        db.refresh(queue)
+        return queue
+    except SQLAlchemyError as e:
+        db.rollback()
+        raise RepositoryError(f"{e}") from e
 
 def add_agent(ticket_id,agent_id,db):
-    queue=db.query(ManagerQueue).filter(ManagerQueue.ticket_id==ticket_id).first()
-    queue.agent_id=agent_id
-    db.commit()
-    db.refresh(queue)
+    try:
+        queue=db.query(ManagerQueue).filter(ManagerQueue.ticket_id==ticket_id).first()
+        if not queue:
+            raise QueueNotFound()
+        queue.agent_id=agent_id
+        db.commit()
+        db.refresh(queue)
+    except SQLAlchemyError as e:
+        db.rollback()
+        raise RepositoryError(f"{e}") from e
     

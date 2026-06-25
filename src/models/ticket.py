@@ -17,6 +17,11 @@ class PriorityEnum(str,Enum):
     MEDIUM = "medium"
     LOW ="low"
  
+class CategoryEnum(str,Enum):
+    BILL_ISSUE ="bill_issue"
+    DELIVERY_ISSUE ="delivery_issue"
+    DEFECTIVE ="defective"
+    
 class Ticket(Base):
 
     __tablename__="tickets"
@@ -27,6 +32,7 @@ class Ticket(Base):
     customer_id = Column(Integer,ForeignKey("users.id"))
     assigned_to = Column(Integer,ForeignKey("users.id"))
     priority = Column(SQLEnum(PriorityEnum))
+    category = Column(SQLEnum(CategoryEnum))
 
     users = relationship("User",back_populates="tickets",foreign_keys=[customer_id])
     assignee = relationship("User",back_populates="assigned_tickets",foreign_keys=[assigned_to])

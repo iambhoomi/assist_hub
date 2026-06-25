@@ -1,0 +1,2 @@
+class NoTicketHistoryFound(Exception):
+    pass

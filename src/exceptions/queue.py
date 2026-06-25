@@ -1,0 +1,2 @@
+class QueueNotFound(Exception):
+    pass

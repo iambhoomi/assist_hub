@@ -1,20 +1,43 @@
-from src.models.agent_queue import AgentQueue
+from src.models.agent_queue import AgentQueue,AgentStatus
 from src.repository import ticket as ticket_repo
+from src.exceptions.exceptions import RepositoryError
+from sqlalchemy.exc import SQLAlchemyError
 
 def add_to_queue(agent_id,ticket_id,status,db):
-    ticket= ticket_repo.get_ticket_by_id(ticket_id,db)
-    if ticket:
-        ticket.status = status
-        return ticket
-    else:
-        queue = AgentQueue(ticket_id=ticket_id,
-                            agent_id = agent_id,
-                            ticket_status=status)
-        db.add(queue)
-        db.commit()
-        db.refresh(queue)
-        return queue
+    try:
+        ticket= ticket_repo.get_ticket_by_id(ticket_id,db)
+        if ticket:
+            status = ticket.status
+        else:
+            queue = AgentQueue(ticket_id=ticket_id,
+                                agent_id = agent_id,
+                                ticket_status=status,
+                                agent_status = AgentStatus.ASSIGNED)
+            db.add(queue)
+            db.commit()
+            db.refresh(queue)
+            return queue
+    except SQLAlchemyError as e:
+        db.rollback()
+        raise RepositoryError(f"{e}") from e
 
 def get_agent_queue_by_id(agent_id,db):
-    queue = db.query(AgentQueue).filter(AgentQueue.agent_id==agent_id).all()
+    try:
+        queue = db.query(AgentQueue).filter(AgentQueue.agent_id==agent_id).all()
+        return queue
+    except SQLAlchemyError as e:
+        db.rollback()
+        raise RepositoryError(f"{e}") from e
+
+def get_agent_queue_by_ticket_id(ticket_id,db):
+    queue = db.query(AgentQueue).filter(AgentQueue.ticket_id==ticket_id).all()
     return queue
+
+def change_status_queue(ticket_id,status,db):
+        queue = get_agent_queue_by_ticket_id(ticket_id,db)
+        queue.status = status
+        db.commit()
+        db.refresh(queue)
+
+
+
