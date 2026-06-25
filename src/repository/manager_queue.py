@@ -48,3 +48,10 @@ def add_agent(ticket_id,agent_id,db):
         db.rollback()
         raise RepositoryError(f"{e}") from e
     
+def get_manager_queue_by_id(manager_id,db):
+    try:
+        queue = db.query(ManagerQueue).filter(ManagerQueue.manager_id==manager_id).all()
+        return queue
+    except SQLAlchemyError as e:
+        db.rollback()
+        raise RepositoryError(f"{e}") from e

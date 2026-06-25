@@ -2,7 +2,7 @@ from src.models.agent_queue import AgentQueue,AgentStatus
 from src.repository import ticket as ticket_repo
 from src.exceptions.exceptions import RepositoryError
 from sqlalchemy.exc import SQLAlchemyError
-
+from src.exceptions.queue import QueueNotFound
 def add_to_queue(agent_id,ticket_id,status,db):
     try:
         ticket= ticket_repo.get_ticket_by_id(ticket_id,db)
@@ -38,6 +38,20 @@ def change_status_queue(ticket_id,status,db):
         queue.status = status
         db.commit()
         db.refresh(queue)
+
+def pick_a_ticket_from_queue(ticket_id,db):
+    try:
+        queue = db.query(AgentQueue).filter(AgentQueue.ticket_id==ticket_id).first()
+        if not queue:
+            raise QueueNotFound()
+        queue.agent_status = AgentStatus.WORKING
+        db.commit()
+        db.refresh(queue)
+        return queue
+    except SQLAlchemyError as e:
+        db.rollback()
+        raise RepositoryError(f"{e}") from e
+
 
 
 

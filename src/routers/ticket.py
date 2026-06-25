@@ -33,7 +33,7 @@ def assign_agent(agent_id:int,ticket_id:int,db:Session=Depends(get_db)):
 def change_status(ticket_id,status:StatusEnum,db:Session=Depends(get_db)):
     ticket = ticket_controller.change_status(ticket_id,status,db)
     print(ticket)
-    
+
     return{
         "status":"success",
         "message":"status changed sucessfully!",
@@ -52,5 +52,7 @@ def escalate(ticket_id:int,priority:PriorityEnum,db:Session=Depends(get_db)):
 def get_all_tickets(customer_id:int,db:Session=Depends(get_db)):
     tickets = ticket_controller.get_all_tickets(customer_id,db)
     return tickets
+
+# @router.post("/ticket_rating/{ticket_id}")
 
 

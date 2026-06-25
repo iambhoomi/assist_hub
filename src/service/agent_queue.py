@@ -3,7 +3,9 @@ from src.service import user as user_service
 from src.exceptions.exceptions import RepositoryError,ServiceError
 from src.exceptions.user import UserNotFound,InvalidUser
 from src.models.user import RoleEnum
-
+from src.service import ticket as ticket_service
+from src.exceptions.queue import NotAssigned
+from src.models.ticket import StatusEnum
 def add_to_queue(agent_id,ticket_id,status,db):
         return agent_queue_repo.add_to_queue(agent_id,ticket_id,status,db)
 
@@ -16,11 +18,24 @@ def get_agent_queue(agent_id,db):
                         raise InvalidUser()
                 return agent_queue_repo.get_agent_queue_by_id(agent_id,db)
         except RepositoryError as e:
-                raise ServiceError(f"Can't get ticket history {e}")  
+                raise ServiceError(f"Can't get agent queue as{str(e)}")  
         
 def change_status_queue(ticket_id,status,db):
         try:
                 return agent_queue_repo.change_status_queue(ticket_id,status,db)
         except RepositoryError as e:
-                raise ServiceError(f"Can't get ticket history {e}")  
+                raise ServiceError(f"Can't change status as {str(e)}")  
 
+
+def pick_a_ticket_from_queue(agent_id,ticket_id,db):
+        try:
+                ticket = ticket_service.get_ticket_by_id(ticket_id,db)
+                if ticket.assigned_to != agent_id:
+                        raise NotAssigned()
+                queue= agent_queue_repo.pick_a_ticket_from_queue(ticket_id,db)
+                ticket.status = StatusEnum.IN_PROGRESS
+                db.commit()
+                db.refresh(ticket)
+                return queue
+        except RepositoryError as e:
+                raise ServiceError(f"Can't pick a ticket {e}")  
