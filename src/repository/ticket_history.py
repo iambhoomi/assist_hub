@@ -10,7 +10,10 @@ def create_ticket_history(data,db):
             action_performed=data["action_performed"],
             current_status=data["current_status"],
             created_at=data["created_at"],
-            updated_at=data["updated_at"]
+            updated_at=data["updated_at"],
+            agent_id = data["agent_id"],
+            previous_status=data["previous_status"],
+            resolved_at = data["resolved_at"]
         )
         db.add(history)
         db.commit()
@@ -19,10 +22,16 @@ def create_ticket_history(data,db):
     except SQLAlchemyError as e:
         db.rollback()
         raise RepositoryError(f"{e}") from e
-    
+
+def get_last_ticket_history_by_id(ticket_id,db):
+    try:
+        history = db.query(TicketHistory).filter(TicketHistory.ticket_id==ticket_id).order_by(TicketHistory.id.desc()).first()
+        return history
+    except SQLAlchemyError as e:
+        raise RepositoryError(f"{e}") from e
 def get_ticket_history(ticket_id,db):
     try:
-        history = db.query(TicketHistory).filter(TicketHistory.ticket_id==ticket_id).first()
+        history = db.query(TicketHistory).filter(TicketHistory.ticket_id==ticket_id).all()
         return history
     except SQLAlchemyError as e:
         db.rollback()

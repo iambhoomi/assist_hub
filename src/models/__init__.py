@@ -5,4 +5,4 @@ from src.models.ticket import Ticket
 from src.models.chat_history import ChatHistory
 from src.models.ratings import Rating
 from src.models.ticket_history import TicketHistory
-
+from src.models.document import Document

@@ -39,3 +39,11 @@ def get_user_by_email(email,db):
 def get_user_by_id(user_id,db):
     user = db.query(User).filter(User.id==user_id).first()
     return user
+
+def get_all_agents(db):
+    try:
+        agents = db.query(User).filter(User.role == RoleEnum.AGENT).all()
+        return agents
+    except SQLAlchemyError as e:
+        raise RepositoryError(f"{str(e)}") from e
+    

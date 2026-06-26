@@ -18,3 +18,18 @@ def create_agent(agent_data,db):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT,detail="user already exists")
     except ServiceError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail=str(e))
+
+def get_all_agents(db):
+    try:
+        return user_service.get_all_agents(db)
+    except ServiceError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail=str(e))
+    
+def get_user_by_id(user_id,db):
+    try:
+        return user_service.get_user_by_id(user_id,db)
+
+    except ServiceError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail=str(e))
+    
+    

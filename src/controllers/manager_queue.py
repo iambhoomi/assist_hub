@@ -4,9 +4,9 @@ from fastapi import HTTPException,status
 from src.exceptions.user import UserNotFound,InvalidUser
 from src.exceptions.queue import QueueNotFound,NotAssigned
 
-def get_manager_queue(manager_id,db):
+def get_manager_queue(db):
     try:
-        return manager_queue_service.get_manager_queue(manager_id,db)
+        return manager_queue_service.get_manager_queue(db)
     except UserNotFound:
         raise HTTPException(status_code=400,detail="Couldn't found user")
     except InvalidUser:

@@ -11,7 +11,7 @@ class ManagerQueue(Base):
     user_id = Column(Integer,ForeignKey("users.id"))
     escalate = Column(Boolean)
     agent_id = Column(Integer,ForeignKey("users.id"))
-
+    
     users = relationship("User",back_populates="manager_queue",foreign_keys=[user_id])
     agents = relationship("User",back_populates="manager_queue_agent",foreign_keys=[agent_id])
 

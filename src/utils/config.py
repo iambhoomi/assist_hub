@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     MANAGER_MAIL : str
     MANAGER_PASSWORD : str
 
+    AWS_ACCESS_KEY_ID:str
+    AWS_SECRET_ACCESS_KEY:str
+    AWS_DEFAULT_REGION:str
+    SOURCE_EMAIL:str
+
     class Config:
         env_file=".env"
         

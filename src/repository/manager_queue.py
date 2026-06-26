@@ -15,13 +15,6 @@ def add_to_queue(ticket_id,customer_id,db):
     except SQLAlchemyError as e:
         db.rollback()
         raise RepositoryError(f"{e}") from e
-
-# def remove_from_queue(ticket_id,db):
-#     queue = db.query(ManagerQueue).filter(ManagerQueue.ticket_id==ticket_id).first()
-#     if queue:
-#         db.delete(queue)
-#         db.commit()
-#         return queue
     
 def escalate(ticket_id,db):
     try:
@@ -44,13 +37,15 @@ def add_agent(ticket_id,agent_id,db):
         queue.agent_id=agent_id
         db.commit()
         db.refresh(queue)
+        print(f"Inside manager queue repo : {queue.agent_id} passed agent id :{agent_id}")
+        return queue
     except SQLAlchemyError as e:
         db.rollback()
         raise RepositoryError(f"{e}") from e
     
-def get_manager_queue_by_id(manager_id,db):
+def get_manager_queue(db):
     try:
-        queue = db.query(ManagerQueue).filter(ManagerQueue.manager_id==manager_id).all()
+        queue = db.query(ManagerQueue).all()
         return queue
     except SQLAlchemyError as e:
         db.rollback()

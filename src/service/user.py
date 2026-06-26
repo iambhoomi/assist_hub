@@ -31,4 +31,13 @@ def get_role_by_id(customer_id,db):
     return user.role
 
 def get_user_by_id(user_id,db):
-    return user_repo.get_user_by_id(user_id,db)
+    try:
+        return user_repo.get_user_by_id(user_id,db)
+    except RepositoryError as e:
+        raise ServiceError(f"Can't fetch user as {e}")
+        
+def get_all_agents(db):
+    try:
+        return user_repo.get_all_agents(db)
+    except RepositoryError as e:
+        raise ServiceError(f"Can't fetch agents as {e}")

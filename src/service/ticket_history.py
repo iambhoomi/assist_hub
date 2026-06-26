@@ -7,42 +7,43 @@ from src.repository import user as user_repo
 from src.exceptions.ticket_history import NoTicketHistoryFound
 from src.exceptions.exceptions import RepositoryError,ServiceError
 from src.exceptions.ticket import TicketNotFound
+from sqlalchemy.orm import Session
+from src.models.ticket import StatusEnum
 
-def create_ticket_history(ticket_data:TicketRaise,ticket_id,db):
+def create_ticket_history(data,db):
     try:
-        data ={
-            "ticket_id" : ticket_id,
-            "customer_id": ticket_data.customer_id,
-            "action_performed": "Ticket opened by customer",
-            "current_status": StatusEnum.RAISED,
-            "created_at": datetime.now(),
-            "updated_at":datetime.now()
-        }
         return ticket_history_repo.create_ticket_history(data,db)
     except RepositoryError as e:
         raise ServiceError(f"Can't add ticket history {e}")
 
+def get_ticket_history_by_id(ticket_id,db):
+    try:
+        return ticket_history_repo.get_last_ticket_history_by_id(ticket_id,db)
+    except RepositoryError as e:
+        raise ServiceError(f"Can't get ticket history {e}") 
+     
 def get_ticket_history(ticket_id,db):
     try:
         return ticket_history_repo.get_ticket_history(ticket_id,db)
     except RepositoryError as e:
         raise ServiceError(f"Can't get ticket history {e}")  
     
-def add_ticket_history(agent_id,ticket_id,status,action_performed,db):
-    try:
-        history = get_ticket_history(ticket_id,db)
-        if not history:
-            raise NoTicketHistoryFound()
-        data={
-            "ticket_id":ticket_id,
-            "action_performed": action_performed,
-            "previous_status": history.current_status,
-            "current_status":status,
-            "updated_at":datetime.now()
-        }
-        ticket_history_repo.add_ticket_history(data,db)
-    except RepositoryError as e:
-            raise ServiceError(f"Can't add ticket history {e}") 
+    
+# def add_ticket_history(agent_id,ticket_id,status,action_performed,db):
+#     try:
+#         history = get_ticket_history(ticket_id,db)
+#         if not history:
+#             raise NoTicketHistoryFound()
+#         data={
+#             "ticket_id":ticket_id,
+#             "action_performed": action_performed,
+#             "previous_status": history.current_status,
+#             "current_status":status,
+#             "updated_at":datetime.now()
+#         }
+#         ticket_history_repo.add_ticket_history(data,db)
+#     except RepositoryError as e:
+#             raise ServiceError(f"Can't add ticket history {e}") 
     
 def get_customer_history(customer_id:int,db):
     try:

@@ -6,6 +6,8 @@ from src.models.user import RoleEnum
 from src.service import ticket as ticket_service
 from src.exceptions.queue import NotAssigned
 from src.models.ticket import StatusEnum
+from src.exceptions.queue import QueueNotFound
+
 def add_to_queue(agent_id,ticket_id,status,db):
         return agent_queue_repo.add_to_queue(agent_id,ticket_id,status,db)
 
@@ -30,8 +32,6 @@ def change_status_queue(ticket_id,status,db):
 def pick_a_ticket_from_queue(agent_id,ticket_id,db):
         try:
                 ticket = ticket_service.get_ticket_by_id(ticket_id,db)
-                if ticket.assigned_to != agent_id:
-                        raise NotAssigned()
                 queue= agent_queue_repo.pick_a_ticket_from_queue(ticket_id,db)
                 ticket.status = StatusEnum.IN_PROGRESS
                 db.commit()
@@ -39,3 +39,13 @@ def pick_a_ticket_from_queue(agent_id,ticket_id,db):
                 return queue
         except RepositoryError as e:
                 raise ServiceError(f"Can't pick a ticket {e}")  
+
+def remove_from_queue(ticket_id:int,agent_id,db):
+        try:
+                queue = agent_queue_repo.remove_from_queue(ticket_id,agent_id,db)
+                if not queue :
+                        raise QueueNotFound()
+                return queue
+        
+        except RepositoryError as e:
+                raise ServiceError(f"Can't remove from queue as {e}")  
