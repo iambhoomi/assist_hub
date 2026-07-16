@@ -15,7 +15,11 @@ dependencies = [
     "pwdlib[argon2] (>=0.3.0,<0.4.0)",
     "jwt (>=1.4.0,<2.0.0)",
     "psycopg2[binary] (>=2.9.12,<3.0.0)",
-    "alembic-postgresql-enum (>=1.10.0,<2.0.0)"
+    "alembic-postgresql-enum (>=1.10.0,<2.0.0)",
+    "groq (>=1.5.0,<2.0.0)",
+    "uvicorn (>=0.50.2,<0.51.0)",
+    "pydantic[email] (>=2.13.4,<3.0.0)",
+    "python-multipart (>=0.0.32,<0.0.33)"
 ]
 
 

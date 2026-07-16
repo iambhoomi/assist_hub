@@ -8,6 +8,7 @@ from src.routers.rating import router as rating_router
 # from src.routers.chat import router as chat_router
 from src.seeding.manager_seeding import seed_manager
 from src.routers.login import router as login_router
+from src.routers.copilot import router as copilot_router
 
 # from fastapi import WebSocket, WebSocketDisconnect
 # from src.service.connection import ConnectionManager
@@ -42,3 +43,4 @@ app.include_router(ticket_history_router)
 app.include_router(queue_router)
 app.include_router(rating_router)
 app.include_router(login_router)
+app.include_router(copilot_router)

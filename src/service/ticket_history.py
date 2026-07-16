@@ -22,8 +22,12 @@ def get_ticket_history_by_id(ticket_id,db):
     except RepositoryError as e:
         raise ServiceError(f"Can't get ticket history {e}") 
      
-def get_ticket_history(ticket_id,db):
+def get_ticket_history(ticket_id,user_id,db):
     try:
+        ticket = ticket_repo.get_ticket_by_id(ticket_id,db)
+        if ticket.assigned_to != user_id:
+            return "Not authorised to view this"
+        
         return ticket_history_repo.get_ticket_history(ticket_id,db)
     except RepositoryError as e:
         raise ServiceError(f"Can't get ticket history {e}")  

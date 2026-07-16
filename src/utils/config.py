@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     AWS_DEFAULT_REGION:str
     SOURCE_EMAIL:str
 
+    GROQ_API_KEY : str
     class Config:
         env_file=".env"
         
