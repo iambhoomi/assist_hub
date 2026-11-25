@@ -1,8 +1,15 @@
-class InvalidUser(Exception):
+
+class UserError(Exception):
+    """Base exception for user-related errors."""
+
+
+class InvalidUser(UserError):
     pass
 
-class UserAlreadyExists(Exception):
+
+class UserAlreadyExists(UserError):
     pass
 
-class UserNotFound(Exception):
+
+class UserNotFound(UserError):
     pass

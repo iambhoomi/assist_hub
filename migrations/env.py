@@ -1,6 +1,7 @@
 from logging.config import fileConfig
-
-from sqlalchemy import engine_from_config
+import sqlalchemy as sa
+from sqlalchemy import create_engine
+from sqlalchemy.pool import NullPool
 from sqlalchemy import pool
 from src.db.base import Base
 from alembic import context
@@ -14,10 +15,12 @@ from src.models.chat_history import ChatHistory
 from src.models.ratings import Rating
 import alembic_postgresql_enum
 from src.models.document import Document
+from src.models.user_profile import UserProfile
+from src.models.category import Category
+from src.models.notification import Notification
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-config.set_main_option("sqlalchemy.url",settings.get_db_url())
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
@@ -60,26 +63,37 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
-def run_migrations_online() -> None:
-    """Run migrations in 'online' mode.
 
-    In this scenario we need to create an Engine
-    and associate a connection with the context.
-
-    """
-    connectable = engine_from_config(
-        config.get_section(config.config_ini_section, {}),
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
+def run_migrations_online():
+    connectable = create_engine(
+        settings.get_db_url(),
+        poolclass=pool.NullPool
     )
 
     with connectable.connect() as connection:
+
         context.configure(
-            connection=connection, target_metadata=target_metadata
+            connection=connection,
+            target_metadata=target_metadata
         )
 
         with context.begin_transaction():
             context.run_migrations()
+
+    # Verify after the migration transaction has committed
+    with connectable.connect() as verify_connection:
+        tables = verify_connection.execute(
+            sa.text("""
+                SELECT table_name
+                FROM information_schema.tables
+                WHERE table_schema = 'public'
+                ORDER BY table_name
+            """)
+        ).fetchall()
+
+
+
+    connectable.dispose()
 
 
 if context.is_offline_mode():

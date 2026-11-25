@@ -6,3 +6,6 @@ from src.models.chat_history import ChatHistory
 from src.models.ratings import Rating
 from src.models.ticket_history import TicketHistory
 from src.models.document import Document
+from src.models.user_profile import UserProfile
+from src.models.category import Category
+from src.models.notification import Notification

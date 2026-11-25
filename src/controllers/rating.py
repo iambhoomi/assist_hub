@@ -1,21 +1,19 @@
+from src.controllers.errors import HANDLED, to_http
 from src.service import rating as rating_service
-from src.exceptions.exceptions import ServiceError
-from fastapi import HTTPException,status
-from src.exceptions.ticket import TicketNotFound,TicketStatusUnResolved
-from sqlalchemy.orm import Session
+from src.service import connection as live
 
-def add_rating(ticket_id:int,rating_data,db):
+
+def add_rating(ticket_id, rating_data, customer, db):
     try:
-        return rating_service.add_rating(ticket_id,rating_data,db)
-    except TicketStatusUnResolved:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="Ticket status is not resolved")
-    except TicketNotFound:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="No ticket exists for this ticket id")
-    except ServiceError as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail=str(e))
+        rating = rating_service.add_rating(ticket_id, rating_data, customer, db)
+    except HANDLED as e:
+        raise to_http(e)
+    live.push({"type": "rating_added", "ticket_id": ticket_id, "stars": rating.stars}, managers=True)
+    return rating
 
-def get_all_ratings(db:Session):
+
+def get_all_ratings(db):
     try:
         return rating_service.get_all_ratings(db)
-    except ServiceError as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail=str(e))
+    except HANDLED as e:
+        raise to_http(e)

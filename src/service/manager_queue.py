@@ -1,21 +1,62 @@
+
+from sqlalchemy.orm import Session
+
 from src.repository import manager_queue as manager_queue_repo
-from src.service import user as user_service
-from src.exceptions.exceptions import RepositoryError,ServiceError
-from src.exceptions.user import UserNotFound,InvalidUser
-from src.models.user import RoleEnum
+from src.exceptions.exceptions import RepositoryError, ServiceError
+from src.utils.logger import logger
 
-def add_to_queue(ticket_id,customer_id,db):
-    return manager_queue_repo.add_to_queue(ticket_id,customer_id,db)
 
-def escalate(ticket_id,db):
-    return manager_queue_repo.escalate(ticket_id,db)
+def add_to_queue(ticket_id: int, customer_id: int, db: Session):
+    """Add a newly raised ticket to the manager queue."""
+    try:
+        return manager_queue_repo.add_to_queue(
+            ticket_id=ticket_id,
+            customer_id=customer_id,
+            db=db
+        )
+    except RepositoryError as e:
+        logger.exception(
+            "Service failed to add ticket %s to manager queue",
+            ticket_id
+        )
+        raise ServiceError("Unable to add ticket to manager queue") from e
 
-def add_agent(ticket_id,agent_id,db):
-    return manager_queue_repo.add_agent(ticket_id,agent_id,db)
 
-def get_manager_queue(db):
-        try:
-                return manager_queue_repo.get_manager_queue(db)
-        except RepositoryError as e:
-                raise ServiceError(f"Can't get agent queue as{str(e)}")
+def escalate(ticket_id: int, db: Session):
+    """Mark a ticket as escalated in the manager queue."""
+    try:
+        return manager_queue_repo.escalate(
+            ticket_id=ticket_id,
+            db=db
+        )
+    except RepositoryError as e:
+        logger.exception(
+            "Service failed to escalate ticket %s",
+            ticket_id
+        )
+        raise ServiceError("Unable to escalate ticket") from e
 
+
+def add_agent(ticket_id: int, agent_id: int, db: Session):
+    """Update the assigned agent in the manager queue."""
+    try:
+        return manager_queue_repo.add_agent(
+            ticket_id=ticket_id,
+            agent_id=agent_id,
+            db=db
+        )
+    except RepositoryError as e:
+        logger.exception(
+            "Service failed to update agent for ticket %s",
+            ticket_id
+        )
+        raise ServiceError("Unable to update assigned agent") from e
+
+
+def get_manager_queue(db: Session):
+    """Retrieve all manager queue entries."""
+    try:
+        return manager_queue_repo.get_manager_queue(db)
+    except RepositoryError as e:
+        logger.exception("Service failed to retrieve manager queue")
+        raise ServiceError("Unable to retrieve manager queue") from e

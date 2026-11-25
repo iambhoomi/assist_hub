@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AssistHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <div class="brand">Assist<b>Hub</b></div><div class="sp"></div>
+  <span class="live" id="live"><i></i><span>Connecting</span></span>
+  <div class="bellw"><button class="bell" id="bell" aria-label="Notifications">🔔</button><span class="badge" id="bellN" hidden>0</span><div class="nbox" id="nbox" hidden></div></div>
+  <div class="user"><div class="av" id="av"></div><div><b id="uname"></b><small id="urole"></small></div>
+    <button class="btn ghost sm" onclick="logout()">Sign out</button></div>
+</header>
+<div class="shell" id="shell">
+  <aside class="side"><nav id="nav"></nav><div class="sidefoot">One workspace, complete customer support.</div></aside>
+  <main id="main"></main>
+</div>
+<div class="veil" id="veil"></div>
+<aside class="drawer paper" id="drawer" aria-label="Ticket"></aside>
+<dialog id="dlg"></dialog>
+<div id="toasts"></div>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
