@@ -1,5 +1,5 @@
 // Change this if your backend runs somewhere else.
-const API = "http://localhost:8000";
+const API = "https://assist-hub-backend.onrender.com";
 
 document.documentElement.dataset.theme = localStorage.getItem("fl_theme") || "dark";
 function toggleTheme() {
