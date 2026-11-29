@@ -39,3 +39,6 @@ class TicketConflict(TicketError):
 
 class InvalidAttachment(TicketError):
     pass
+
+class InvalidCategory(TicketError): 
+    pass

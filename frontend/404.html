@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · AssistHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  body{min-height:100vh;display:grid;place-items:center;padding:1.5rem;
+    background:radial-gradient(900px 500px at 50% -10%,#1d3f86,transparent),linear-gradient(160deg,#0b1b3d,#06112a)}
+  .nf{text-align:center;max-width:520px}
+  .nf .code{font:600 clamp(6rem,22vw,10rem)/1 Fraunces,Georgia,serif;color:var(--cream);letter-spacing:-.04em}
+  .nf .code b{color:var(--accent);font-style:italic}
+  .nf h1{font-size:1.8rem;margin:.4rem 0 .6rem}
+  .nf p{color:var(--muted);margin-bottom:1.6rem}
+  .nf .acts{justify-content:center}
+  .nf .brand{margin-bottom:2rem;font-size:1.4rem}
+</style>
+</head>
+<body>
+  <main class="nf">
+    <div class="brand">Assist<b>Hub</b></div>
+    <div class="code">4<b>0</b>4</div>
+    <h1>We couldn't find that page</h1>
+    <p>The link may be old, mistyped, or the page may have moved. Your tickets are safe.</p>
+    <div class="acts">
+      <a class="btn" id="home" href="/index.html" style="text-decoration:none">Go to sign in</a>
+      <button class="btn ghost" onclick="history.length > 1 ? history.back() : location.assign('/index.html')">Go back</button>
+    </div>
+  </main>
+  <script>
+    // signed-in people go back to their workspace instead of the sign-in page
+    try {
+      if (JSON.parse(localStorage.getItem("fl_session") || "null")) {
+        const a = document.getElementById("home");
+        a.href = "/app.html"; a.textContent = "Back to my workspace";
+      }
+    } catch (e) { /* keep the sign-in link */ }
+  </script>
+</body>
+</html>

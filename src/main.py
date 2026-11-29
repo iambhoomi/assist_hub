@@ -16,6 +16,7 @@ from src.routers.category import router as categories_router
 from src.routers.notification import router as notifications_router
 from src.routers.chat import router as chat_router
 from src.routers.copilot import router as copilot_router
+from src.routers.analytics import router as analytics_router
 
 setup_logging()
 
@@ -52,3 +53,4 @@ app.include_router(categories_router)
 app.include_router(notifications_router)
 app.include_router(chat_router)
 app.include_router(copilot_router)
+app.include_router(analytics_router)
