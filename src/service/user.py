@@ -4,7 +4,7 @@ import string
 from sqlalchemy.orm import Session
 
 from src.repository import user as user_repo
-from src.service import mail as mail_service
+from src.service import mail_service as mail_service
 from src.authentication.auth import verify_password
 from src.schemas.user import AgentOut, MeOut
 from src.models.user import RoleEnum
